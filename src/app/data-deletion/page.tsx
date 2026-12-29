@@ -131,8 +131,9 @@ export default function DataDeletionPage() {
           </h2>
           <div className={bodyClass}>
             <p>
-              We keep only what Indian law requires us to keep, such as invoices and payment
-              records, and only for as long as it requires.
+              We keep only what Indian tax law requires us to keep: invoices, credit notes, payment
+              records and billing details, for 8 years. Copies in our backups expire within 30 days
+              of the deletion.
             </p>
             <p>
               Your ad accounts, ads and ad history stay with Meta, Google, LinkedIn and Shopify. They
@@ -166,8 +167,9 @@ export default function DataDeletionPage() {
           <div className={bodyClass}>
             <p>
               We confirm your request by email within {DELETION_TIMES.confirmWorkingDays} working
-              days and finish the deletion within {DELETION_TIMES.completeDays} days. We email you
-              again when it is done.
+              days and finish the deletion within {DELETION_TIMES.completeDays} days. If you have an
+              active subscription, we cancel it first, because the deletion runs once it is
+              cancelled. We email you again when it is done.
             </p>
           </div>
         </section>

@@ -52,3 +52,10 @@ export const DELETION_TIMES = {
   confirmWorkingDays: 3,
   completeDays: 30,
 } as const;
+
+/**
+ * Where customers and Meta's reviewers sign in to the product. Set
+ * NEXT_PUBLIC_APP_SIGN_IN_URL in Vercel (for example the web app's login page);
+ * the header shows a "Sign in" link only while it is set.
+ */
+export const APP_SIGN_IN_URL = process.env.NEXT_PUBLIC_APP_SIGN_IN_URL || '';

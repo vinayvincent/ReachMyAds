@@ -256,8 +256,9 @@ export default function PrivacyPolicyPage() {
                 <h3 className="pt-2 text-[14px] font-semibold text-slate-800 dark:text-slate-200">How we protect and keep it</h3>
                 <p>
                   Access tokens from Meta are stored encrypted. We keep Meta data while your account is
-                  connected and active, and delete it within {DELETION_TIMES.completeDays} days after
-                  you disconnect or ask us to delete it, except records Indian law requires us to keep.
+                  active. When you disconnect an account, we stop collecting new data from it. When you
+                  ask us to delete your data or close your account, we delete it within{' '}
+                  {DELETION_TIMES.completeDays} days, except records Indian law requires us to keep.
                 </p>
 
                 <h3 className="pt-2 text-[14px] font-semibold text-slate-800 dark:text-slate-200">How to remove our access</h3>
