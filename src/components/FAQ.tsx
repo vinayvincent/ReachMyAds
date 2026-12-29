@@ -89,8 +89,8 @@ export function FAQ() {
             />
             <p className="mt-4 text-[16px] leading-relaxed text-ink-2">
               Still not sure about something? Email{' '}
-              <a href="mailto:team@reachmyads.com" className="font-semibold text-brand-ink link-underline">
-                team@reachmyads.com
+              <a href="mailto:teams@reachmyads.com" className="font-semibold text-brand-ink link-underline">
+                teams@reachmyads.com
               </a>{' '}
               and one of us will reply. Not a support queue.
             </p>
