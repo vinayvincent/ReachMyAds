@@ -1,5 +1,6 @@
 import { faqs } from './faq-data';
 import type { JsonLd } from '@/types';
+import { LEGAL_NAME } from './legal';
 
 export const SITE_URL = 'https://reachmyads.com';
 export const SITE_NAME = 'Reach My Ads';
@@ -43,7 +44,7 @@ export function organizationSchema(): JsonLd {
     '@id': ORG_ID,
     name: SITE_NAME,
     alternateName: SITE_ALTERNATE_NAMES,
-    legalName: SITE_NAME,
+    legalName: LEGAL_NAME,
     url: SITE_URL,
     slogan: 'We run your ads. You get customers.',
     foundingLocation: {

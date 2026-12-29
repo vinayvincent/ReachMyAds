@@ -6,6 +6,7 @@ import { Logo } from "@/components/Logo";
 import { PageLoader } from "@/components/PageLoader";
 import { CopyrightYear } from "@/components/CopyrightYear";
 import { siteGraph, SITE_NAME, SITE_URL } from "@/lib/structured-data";
+import { CONTACT_EMAIL, LEGAL_LINE, REGISTERED_ADDRESS_LINES } from "@/lib/legal";
 
 /** Body and interface text. */
 const sourceSans = Source_Sans_3({
@@ -26,6 +27,19 @@ const sourceSerif = Source_Serif_4({
 const TITLE = "Reach My Ads | Google & Instagram Ads for Small Businesses";
 const DESCRIPTION =
   "Ads on Google, Meta and LinkedIn, a built-in CRM, WhatsApp and your Shopify store, all in one place. See which ad made each sale. No agency needed.";
+
+/** Extra ownership tags, only for the tokens that are set. */
+function verificationTags(): Record<string, string> | undefined {
+  const tags: Record<string, string> = {};
+  if (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) {
+    tags["msvalidate.01"] = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+  }
+  // Meta Business Settings > Brand safety > Domains > Meta-tag verification.
+  if (process.env.NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION) {
+    tags["facebook-domain-verification"] = process.env.NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION;
+  }
+  return Object.keys(tags).length > 0 ? tags : undefined;
+}
 
 export const metadata: Metadata = {
   title: {
@@ -79,13 +93,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  // Search Console and Bing Webmaster ownership checks. Set the tokens in the
-  // hosting environment; nothing is rendered while they are unset.
+  // Search Console, Bing Webmaster and Meta domain ownership checks. Set the
+  // tokens in the hosting environment; nothing is rendered while they are unset.
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
-      : undefined,
+    other: verificationTags(),
   },
   formatDetection: {
     telephone: true,
@@ -137,6 +149,7 @@ const footerLinks = [
     links: [
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Service", href: "/terms-of-service" },
+      { label: "Data deletion", href: "/data-deletion" },
     ],
   },
 ];
@@ -210,10 +223,10 @@ export default function RootLayout({
                 <ul className="space-y-2.5 text-[14px] text-ink-2">
                   <li>
                     <a
-                      href="mailto:team@reachmyads.com"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="transition-colors hover:text-brand-ink"
                     >
-                      team@reachmyads.com
+                      {CONTACT_EMAIL}
                     </a>
                   </li>
                   <li>
@@ -227,13 +240,14 @@ export default function RootLayout({
                     </a>
                   </li>
                   <li className="pt-1 leading-relaxed text-ink-3">
-                    Rajagiri ORBIIT
-                    <br />
-                    7th Floor, KE Block Extension
-                    <br />
-                    Rajagiri School of Engineering &amp; Technology
-                    <br />
-                    Kakkanad - 682039
+                    <address className="not-italic">
+                      {REGISTERED_ADDRESS_LINES.map((line, i) => (
+                        <span key={line}>
+                          {i > 0 && <br />}
+                          {line}
+                        </span>
+                      ))}
+                    </address>
                   </li>
                 </ul>
               </div>
@@ -241,7 +255,7 @@ export default function RootLayout({
 
             <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-7 sm:flex-row sm:items-center">
               <p className="text-[13px] text-ink-3">
-                &copy; <CopyrightYear /> Reach My Ads. All rights reserved.
+                &copy; <CopyrightYear /> {LEGAL_LINE}. All rights reserved.
               </p>
               <p className="text-[13px] text-ink-3">
                 Built in Kerala, India.

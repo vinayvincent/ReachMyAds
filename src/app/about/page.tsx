@@ -3,6 +3,13 @@ import { Reveal, Stagger, RevealItem } from '@/components/motion/Reveal';
 import { TextReveal } from '@/components/motion/TextReveal';
 import { SEOHead } from '@/components/SEOHead';
 import { aboutPageGraph, SITE_URL } from '@/lib/structured-data';
+import {
+  CONTACT_EMAIL,
+  ENTITY_TYPE,
+  LEGAL_NAME,
+  REGISTERED_ADDRESS_LINES,
+  REGISTRATION,
+} from '@/lib/legal';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -199,10 +206,10 @@ export default function AboutPage() {
                   <dt className="mono-label-muted">Email</dt>
                   <dd className="mt-2">
                     <a
-                      href="mailto:team@reachmyads.com"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="text-[15px] font-semibold text-ink transition-colors hover:text-brand-ink"
                     >
-                      team@reachmyads.com
+                      {CONTACT_EMAIL}
                     </a>
                   </dd>
                 </div>
@@ -222,15 +229,21 @@ export default function AboutPage() {
 
             <Reveal direction="left" delay={0.1}>
               <div className="card h-full p-7 sm:p-8">
-                <p className="mono-label-muted">Registered address</p>
+                <p className="mono-label-muted">Registered business</p>
+                <p className="mt-4 text-[16px] font-semibold leading-relaxed text-ink">{LEGAL_NAME}</p>
+                <p className="mt-1 text-[14.5px] leading-relaxed text-ink-2">
+                  {LEGAL_NAME} is {ENTITY_TYPE}, registered with the {REGISTRATION.registrar} under
+                  the {REGISTRATION.act}, Register of Firms No. {REGISTRATION.number}.
+                </p>
+
+                <p className="mono-label-muted mt-7">Registered address</p>
                 <address className="mt-4 text-[16px] not-italic leading-relaxed text-ink">
-                  Rajagiri ORBIIT
-                  <br />
-                  7th Floor, KE Block Extension
-                  <br />
-                  Rajagiri School of Engineering &amp; Technology
-                  <br />
-                  Kakkanad - 682039
+                  {REGISTERED_ADDRESS_LINES.map((line, i) => (
+                    <span key={line}>
+                      {i > 0 && <br />}
+                      {line}
+                    </span>
+                  ))}
                 </address>
 
                 <a

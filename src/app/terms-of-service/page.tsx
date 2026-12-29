@@ -2,12 +2,22 @@ import { TermsTOC } from './TermsTOC';
 import type { Metadata } from 'next';
 import { SEOHead } from '@/components/SEOHead';
 import { legalPageGraph, SITE_URL } from '@/lib/structured-data';
+import {
+  CONTACT_EMAIL,
+  ENTITY_TYPE,
+  JURISDICTION,
+  LEGAL_EFFECTIVE_DATE,
+  LEGAL_EFFECTIVE_DATE_LABEL,
+  LEGAL_NAME,
+  REGISTERED_ADDRESS,
+  REGISTRATION,
+} from '@/lib/legal';
 
 const TITLE = 'Terms of Service';
 const DESCRIPTION =
-  'The terms for using Reach My Ads: accounts, ad platform policies, AI-generated content, payments, data, liability and termination. Governed by the laws of India.';
+  'The terms for using Reach My Ads, provided by REACH MY ADS, a registered partnership firm in Kerala: accounts, ad platform policies, AI-generated content, payments, data, liability and termination. Governed by the laws of India.';
 /** Matches the effective date shown on the page. Update both together. */
-const EFFECTIVE_DATE = '2026-05-27';
+const EFFECTIVE_DATE = LEGAL_EFFECTIVE_DATE;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -69,14 +79,14 @@ export default function TermsOfServicePage() {
           </h1>
 
           <div className="mb-6 flex items-center justify-center gap-3 text-[14px] text-slate-500 dark:text-slate-400">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">ReachMyAds</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">{LEGAL_NAME}</span>
             <span className="h-1 w-1 rounded-full bg-slate-400" />
-            <span>Effective Date: May 27, 2026</span>
+            <span>Effective Date: {LEGAL_EFFECTIVE_DATE_LABEL}</span>
           </div>
 
           <p className="mx-auto max-w-2xl text-[16px] leading-relaxed text-slate-600 dark:text-slate-400">
-            These Terms &amp; Conditions govern your use of the ReachMyAds website, platform,
-            software, and services.
+            These Terms &amp; Conditions are an agreement between you and {LEGAL_NAME}, and govern
+            your use of the ReachMyAds website, platform, software, and services.
           </p>
 
           <p className="mt-4 text-[13px] text-slate-400 dark:text-slate-500">
@@ -84,7 +94,7 @@ export default function TermsOfServicePage() {
           </p>
 
           <div className="mt-10 inline-flex items-center divide-x divide-slate-200 dark:divide-slate-700 rounded-lg border border-line bg-surface overflow-hidden">
-            {[['17', 'Sections'], ['Fair Use', 'Policy'], ['100%', 'Transparent']].map(([val, label]) => (
+            {[[String(sectionsMeta.length), 'Sections'], ['Fair Use', 'Policy'], ['100%', 'Transparent']].map(([val, label]) => (
               <div key={label} className="px-5 py-3 text-center">
                 <div className="text-[18px] font-semibold text-slate-900 dark:text-white">{val}</div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{label}</div>
@@ -117,7 +127,15 @@ export default function TermsOfServicePage() {
                 <p>
                   ReachMyAds is an AI-powered advertising platform that helps users <strong>create,
                   manage, optimize, deploy, and analyze</strong> advertising campaigns across multiple
-                  digital platforms.
+                  digital platforms. Businesses use it for their own ads, and agencies use it for the
+                  clients they manage.
+                </p>
+                <p className="mt-3">
+                  ReachMyAds is provided by <strong>{LEGAL_NAME}</strong>, {ENTITY_TYPE} registered
+                  with the {REGISTRATION.registrar} under the {REGISTRATION.act} (Register of Firms
+                  No. {REGISTRATION.number}), with its registered office at {REGISTERED_ADDRESS}. In
+                  these Terms, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;ReachMyAds&rdquo; mean{' '}
+                  {LEGAL_NAME}.
                 </p>
               </div>
             </section>
@@ -365,7 +383,12 @@ export default function TermsOfServicePage() {
                   Use of ReachMyAds is also governed by our{' '}
                   <a href="/privacy-policy" className="text-accent-600 dark:text-accent-400 font-medium hover:underline underline-offset-2">
                     Privacy Policy
-                  </a>.
+                  </a>
+                  . You can ask us to delete your data at any time, as described on our{' '}
+                  <a href="/data-deletion" className="text-accent-600 dark:text-accent-400 font-medium hover:underline underline-offset-2">
+                    Data deletion page
+                  </a>
+                  .
                 </p>
                 <div className="rounded-xl border border-blue-500/20 bg-blue-500/8 px-4 py-3 text-[13px] text-blue-700 dark:text-blue-300">
                   👤 Users are responsible for ensuring they have proper rights and permissions for any data, creatives, or customer information uploaded to the platform.
@@ -504,7 +527,9 @@ export default function TermsOfServicePage() {
               </div>
               <div className="text-[14px] leading-relaxed text-slate-600 dark:text-slate-400">
                 <p className="text-[15px]">
-                  These Terms shall be governed by applicable laws and regulations of the relevant jurisdiction where ReachMyAds operates.
+                  These Terms are governed by the laws of India. The courts at {JURISDICTION} have
+                  exclusive jurisdiction over any dispute arising from these Terms or your use of
+                  ReachMyAds.
                 </p>
               </div>
             </section>
@@ -521,11 +546,12 @@ export default function TermsOfServicePage() {
               <div className="text-[14px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-4">
                 <p className="text-[15px]">For questions regarding these Terms, contact:</p>
                 <div className="rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/30 p-5 space-y-2.5">
-                  <p className="text-[14px] font-bold text-slate-800 dark:text-slate-200">ReachMyAds</p>
+                  <p className="text-[14px] font-bold text-slate-800 dark:text-slate-200">{LEGAL_NAME}</p>
+                  <p className="text-[14px] text-slate-600 dark:text-slate-400">{REGISTERED_ADDRESS}</p>
                   <p className="text-[14px] text-slate-600 dark:text-slate-400">
                     Email:{' '}
-                    <a href="mailto:team@reachmyads.com" className="text-accent-600 hover:text-accent-700 dark:text-accent-400 transition-colors font-semibold">
-                      team@reachmyads.com
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent-600 hover:text-accent-700 dark:text-accent-400 transition-colors font-semibold">
+                      {CONTACT_EMAIL}
                     </a>
                   </p>
                 </div>
