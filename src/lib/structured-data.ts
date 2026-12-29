@@ -22,7 +22,7 @@ const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 
 export const businessInfo = {
-  email: 'teams@reachmyads.com',
+  email: 'team@reachmyads.com',
   phones: ['+91-62382-99803', '+91-70121-12355'],
   street:
     'Rajagiri ORBIIT, 7th Floor, KE Block Extension, Rajagiri School of Engineering & Technology',

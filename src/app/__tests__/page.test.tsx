@@ -79,8 +79,8 @@ describe('Landing page (page.tsx)', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Send us a line', level: 3 })).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /teams@reachmyads\.com\s*We read every one/ }),
-    ).toHaveAttribute('href', 'mailto:teams@reachmyads.com');
+      screen.getByRole('link', { name: /team@reachmyads\.com\s*We read every one/ }),
+    ).toHaveAttribute('href', 'mailto:team@reachmyads.com');
     expect(screen.getByRole('link', { name: /\+91 62382 99803/ })).toHaveAttribute(
       'href',
       'tel:+916238299803',

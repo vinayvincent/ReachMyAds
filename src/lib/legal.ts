@@ -31,8 +31,8 @@ export const REGISTERED_ADDRESS_LINES = [
 
 export const REGISTERED_ADDRESS = REGISTERED_ADDRESS_LINES.join(', ');
 
-/** Business contact email (teams@, confirmed by Vinay on Dec 29, 2026), also used for privacy and data deletion requests. */
-export const CONTACT_EMAIL = 'teams@reachmyads.com';
+/** Business contact email (confirmed by Vinay on Dec 29, 2026), also used for privacy and data deletion requests. */
+export const CONTACT_EMAIL = 'team@reachmyads.com';
 
 /** Courts that hear disputes under the Terms. */
 export const JURISDICTION = 'Ernakulam, Kerala';
