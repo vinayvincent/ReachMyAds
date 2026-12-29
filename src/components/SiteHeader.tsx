@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from './ThemeToggle';
 import { Logo } from './Logo';
+import { APP_SIGN_IN_URL } from '@/lib/legal';
 
 const navItems = [
   { label: 'How it works', href: '/#how-it-works', section: 'how-it-works' },
@@ -103,6 +104,14 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          {APP_SIGN_IN_URL && (
+            <a
+              href={APP_SIGN_IN_URL}
+              className="hidden h-9 items-center rounded-lg px-3 text-[14.5px] font-medium text-ink-2 transition-colors hover:text-ink sm:inline-flex"
+            >
+              Sign in
+            </a>
+          )}
           <a
             href="/#lead-form"
             className="btn-primary hidden h-9 items-center rounded-lg px-4 text-[14.5px] sm:inline-flex"
@@ -158,6 +167,17 @@ export function SiteHeader() {
                   </a>
                 </motion.li>
               ))}
+              {APP_SIGN_IN_URL && (
+                <li className="pt-2">
+                  <a
+                    href={APP_SIGN_IN_URL}
+                    onClick={() => setOpen(false)}
+                    className="flex h-11 items-center justify-center rounded-lg border border-line text-[14.5px] font-medium text-ink-2 transition-colors hover:border-brand-line hover:text-brand-ink"
+                  >
+                    Sign in
+                  </a>
+                </li>
+              )}
               <li className="pb-1 pt-2">
                 <a
                   href="/#lead-form"

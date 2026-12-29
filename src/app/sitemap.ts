@@ -8,8 +8,8 @@ import { SITE_URL } from '@/lib/structured-data';
  */
 const UPDATED = {
   home: '2026-09-28',
-  about: '2026-09-28',
-  legal: '2026-05-27',
+  about: '2026-12-29',
+  legal: '2026-12-29',
 } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -35,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/terms-of-service`,
+      lastModified: UPDATED.legal,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/data-deletion`,
       lastModified: UPDATED.legal,
       changeFrequency: 'yearly',
       priority: 0.3,

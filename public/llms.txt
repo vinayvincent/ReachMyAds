@@ -4,7 +4,7 @@
 
 Reach My Ads is **live and taking on new businesses**. Customers pay the ad platforms directly for their own ad spend; we do not take custody of ad budgets.
 
-Also written as ReachMyAds. Website: https://reachmyads.com. Based at Rajagiri ORBIIT, 7th Floor, KE Block Extension, Rajagiri School of Engineering & Technology, Kakkanad - 682039, Kerala, India. Contact: team@reachmyads.com, +91 62382 99803.
+Also written as ReachMyAds. Operated by REACH MY ADS, a partnership firm registered with the Registrar of Firms, Kerala (No. 4645/2026). Website: https://reachmyads.com. Based at Rajagiri ORBIIT, 7th Floor, KE Block Extension, Rajagiri School of Engineering & Technology, Kakkanad - 682039, Kerala, India. Contact: team@reachmyads.com, +91 62382 99803.
 
 ## What makes it different
 
@@ -105,6 +105,7 @@ A three-person team in Kakkanad, Kerala: Edwin John (CEO), Vinay Vincent (CTO) a
 - [About](https://reachmyads.com/about): why we built it, what we believe, and the team
 - [Privacy Policy](https://reachmyads.com/privacy-policy): how data is collected, used and deleted
 - [Terms of Service](https://reachmyads.com/terms-of-service): terms of use
+- [Data deletion](https://reachmyads.com/data-deletion): how to ask us to delete your account and data, and how to remove our access to Facebook, Instagram, WhatsApp, Google and Shopify
 - [Full reference for AI assistants](https://reachmyads.com/llms-full.txt): this file plus every FAQ answer, word for word
 
 ## Brand
