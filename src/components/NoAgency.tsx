@@ -36,7 +36,8 @@ export function NoAgency() {
             className="h-display mt-3 text-[clamp(2rem,4vw,2.85rem)] text-ink"
           />
           <p className="mt-4 text-[16.5px] leading-relaxed text-ink-2">
-            We do the work an agency would do. You keep the account, the data, and the money you
+            Reach My Ads is software you run yourself. It handles the setup, targeting and reporting
+            an agency would charge you for, and you keep the account, the data, and the money you
             would have paid them every month.
           </p>
         </Reveal>
@@ -76,7 +77,7 @@ export function NoAgency() {
             <span className="pill absolute -top-3 left-7">Recommended</span>
 
             <p className="mono-label">A better way</p>
-            <h3 className="h-display mt-2.5 text-[22px] text-ink">Reach My Ads</h3>
+            <h3 className="h-display mt-2.5 text-[22px] text-ink">With the Reach My Ads platform</h3>
 
             <ul className="mt-6 space-y-3.5">
               {ours.map((item, index) => (
